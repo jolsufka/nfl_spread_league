@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/nfl_spread_league/static/css/main.4ceedebe.css",
-    "main.js": "/nfl_spread_league/static/js/main.888f3800.js",
+    "main.css": "/nfl_spread_league/static/css/main.c6f28199.css",
+    "main.js": "/nfl_spread_league/static/js/main.8cbf9acb.js",
     "static/js/453.0bc7015d.chunk.js": "/nfl_spread_league/static/js/453.0bc7015d.chunk.js",
     "index.html": "/nfl_spread_league/index.html",
-    "main.4ceedebe.css.map": "/nfl_spread_league/static/css/main.4ceedebe.css.map",
-    "main.888f3800.js.map": "/nfl_spread_league/static/js/main.888f3800.js.map",
+    "main.c6f28199.css.map": "/nfl_spread_league/static/css/main.c6f28199.css.map",
+    "main.8cbf9acb.js.map": "/nfl_spread_league/static/js/main.8cbf9acb.js.map",
     "453.0bc7015d.chunk.js.map": "/nfl_spread_league/static/js/453.0bc7015d.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4ceedebe.css",
-    "static/js/main.888f3800.js"
+    "static/css/main.c6f28199.css",
+    "static/js/main.8cbf9acb.js"
   ]
 }
