@@ -85,6 +85,10 @@ repo secrets, along with `SUPABASE_SERVICE_KEY`.
   via event_id matching, and **every pick grades against its own saved spread**
   (grade_picks in results_script.py) — so mid-week line movement is safe and
   players can line-shop by timing their picks.
+- **gameday-grading.yml** — every 30 min across Thu–Mon game windows: grades
+  the CURRENT week's games as they go final (`results_script.py --live`).
+  Supabase only — no CSVs, no commit, no deploy — and it only touches picks
+  with no grade yet. Tuesday's weekly-update is still the full gated pass.
 - Grading has **validation gates** that fail the job loudly (nonzero exit)
   instead of publishing bad data: unmatched games (exit 2), games not final
   (exit 3), ungraded picks (exit 4), Supabase update failure (exit 5).
