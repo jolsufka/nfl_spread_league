@@ -230,10 +230,26 @@ def main():
                     help="Grade even if some games aren't final (in-week refresh)")
     ap.add_argument("--skip-supabase", action="store_true",
                     help="Compute CSVs only; don't write grades to Supabase")
+    ap.add_argument("--live", action="store_true",
+                    help="Game-day mode: grade the CURRENT week's finished games as "
+                         "they go final. Only touches picks that have no grade yet, "
+                         "writes no CSVs (Tuesday's full run owns those)")
     args = ap.parse_args()
 
+    if args.live:
+        args.allow_partial = True
+        this_week = raw_week(config)
+        if config.get("mode") != "regular":
+            print("--live: not in the regular season - nothing to do.")
+            return
+        if args.week is None and not 1 <= this_week <= config.get("regularSeasonWeeks", 18):
+            print("--live: no regular-season week in progress - nothing to do.")
+            return
+
     # Default: grade the week BEFORE the current one (Tuesday runs grade last week)
-    if args.week is not None:
+    if args.live and args.week is None:
+        week = this_week
+    elif args.week is not None:
         week = args.week
     else:
         week = raw_week(config) - 1
@@ -265,6 +281,10 @@ def main():
             print(f"  {game}")
         sys.exit(3)
 
+    if results_df.empty:  # only reachable with --allow-partial / --live
+        print("No games are final yet - nothing to grade.")
+        return
+
     bad_rows = results_df[
         (results_df["home_ats_result"] == "P") != (results_df["away_ats_result"] == "P")
     ]
@@ -274,11 +294,14 @@ def main():
         sys.exit(2)
 
     # ---- Write results CSVs (archive + deployed copy, same bytes) ----
-    results_path, public_results_path = results_csv_paths(week)
-    for path in (results_path, public_results_path):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        results_df.to_csv(path, index=False)
-    print(f"\nResults written: {results_path} and {public_results_path}")
+    # --live leaves the files alone: a half-week results file must never be
+    # committed or deployed. Tuesday's full gated run writes the real ones.
+    if not args.live:
+        results_path, public_results_path = results_csv_paths(week)
+        for path in (results_path, public_results_path):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            results_df.to_csv(path, index=False)
+        print(f"\nResults written: {results_path} and {public_results_path}")
     print(results_df[["away", "home", "away_score", "home_score",
                       "home_ats_result", "away_ats_result", "over_under"]].to_string(index=False))
 
@@ -288,7 +311,16 @@ def main():
         print(f"No picks for season {args.season} week {week}; done.")
         return
 
-    save_picks_to_csv(picks_df, week, str(PICKS_DIR / f"picks_week{week}.csv"), args.season)
+    if args.live:
+        # Only picks with no grade yet, on games that are final right now
+        final_ids = set(results_df["game_id"].astype(str))
+        base_ids = picks_df["game_id"].astype(str).str.replace(r"-ou$", "", regex=True)
+        picks_df = picks_df[picks_df["result"].isna() & base_ids.isin(final_ids)]
+        if picks_df.empty:
+            print("--live: no ungraded picks on finished games; done.")
+            return
+    else:
+        save_picks_to_csv(picks_df, week, str(PICKS_DIR / f"picks_week{week}.csv"), args.season)
     pick_results_df = grade_picks(picks_df, results_df)
 
     ungraded = pick_results_df[pick_results_df["result"].isna()]
@@ -298,12 +330,20 @@ def main():
         sys.exit(4)
 
     graded_df = pick_results_df[pick_results_df["result"].notna()]
-    PICK_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    pick_results_path = PICK_RESULTS_DIR / f"pick_results_week{week}.csv"
-    pick_results_df.to_csv(pick_results_path, index=False)
-    print(f"\nPick results written: {pick_results_path}")
+    if not args.live:
+        PICK_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        pick_results_path = PICK_RESULTS_DIR / f"pick_results_week{week}.csv"
+        pick_results_df.to_csv(pick_results_path, index=False)
+        print(f"\nPick results written: {pick_results_path}")
+    elif len(ungraded):
+        # A final game whose pick can't be graded is a real problem - fail loudly
+        print("GATE FAILED - picks on finished games that could not be graded:")
+        print(ungraded.to_string(index=False))
+        if len(graded_df) and not args.skip_supabase:
+            update_pick_results(week, graded_df, args.season)
+        sys.exit(4)
 
-    print("\nPer-user records this week:")
+    print("\nNewly graded:" if args.live else "\nPer-user records this week:")
     for user, group in graded_df.groupby("user"):
         wins = (group["result"] == "W").sum()
         losses = (group["result"] == "L").sum()

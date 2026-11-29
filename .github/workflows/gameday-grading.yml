@@ -1,0 +1,40 @@
+name: Game-day grading
+
+# Grades the current week's picks as games go final, so standings update the
+# same day instead of waiting for Tuesday. Writes grades to Supabase only —
+# no CSVs, no commit, no deploy (the app reads grades straight from the DB).
+# Tuesday's weekly-update run is still the full, gated pass over the week.
+#
+# Runs every 30 minutes across the windows NFL games can end in (Thu-Mon,
+# midday through late night ET). A run with nothing newly final is a no-op.
+on:
+  schedule:
+    - cron: '*/30 17-23 * * 0,1,4,5,6'   # Thu-Mon, 17:00-23:59 UTC
+    - cron: '*/30 0-6 * * 0,1,2,5,6'     # the same nights after midnight UTC
+  workflow_dispatch:
+
+concurrency:
+  group: gameday-grading
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  grade-finished-games:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Grade games that just went final
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/results_script.py --live
