@@ -107,10 +107,13 @@ body {
 .rescell.o { background: var(--chip); color: var(--ink-soft); font-weight: 500; }
 .rescell.lv {
   background: transparent;
-  border: 1.5px solid var(--push);
+  border: 1.5px dotted var(--push);
   color: var(--push);
   font-weight: 600;
 }
+/* live + currently covering / not covering */
+.rescell.lv.w { background: transparent; border-color: var(--win); color: var(--win); }
+.rescell.lv.l { background: transparent; border-color: var(--loss); color: var(--loss); }
 
 /* status pills */
 .sl-pill {

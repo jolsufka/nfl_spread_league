@@ -428,7 +428,10 @@ export default function ThisWeekScreen({
               const isHome = getMascotName(liveGame.home) === getMascotName(pick.team);
               const pickedScore = isHome ? liveGame.homeScore : liveGame.awayScore;
               const otherScore = isHome ? liveGame.awayScore : liveGame.homeScore;
-              return { label: `${label} · ${pickedScore}–${otherScore}`, cls: 'lv' };
+              // Dotted outline, colored by whether the pick is covering right now
+              const cover = pickedScore - otherScore + pick.spread;
+              const cls = cover > 0 ? 'lv w' : cover < 0 ? 'lv l' : 'lv';
+              return { label: `${label} · ${pickedScore}–${otherScore}`, cls };
             }
             pendingCount++;
             return { label, cls: 'o' };
