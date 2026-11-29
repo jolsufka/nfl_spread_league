@@ -315,6 +315,7 @@ export default function TrendsScreen({ picks, users, currentWeek }: TrendsScreen
           create={(el, config) => ChartFactory.Line.createMulti(el, config)}
           config={{
             series: marginSeries,
+            curve: 'monotone', // smooth, but still passes through every week's value
             maxHeight: 460,
             seriesLabels: true,
             seriesLabelFormat: ({ series, value }: any) => `${series.name} ${signed(value)}`,
