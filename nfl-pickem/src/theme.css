@@ -111,6 +111,13 @@ body {
   color: var(--push);
   font-weight: 600;
 }
+/* league-this-week rows: chips never break mid-label; on phones they drop
+   to their own line under the name so the records keep their room */
+.lw-chips .rescell { white-space: nowrap; }
+@media (max-width: 480px) {
+  .lw-row { flex-wrap: wrap; row-gap: 6px !important; }
+  .lw-chips { order: 3; flex: 0 0 100% !important; padding-left: 30px; box-sizing: border-box; }
+}
 /* live + currently covering / not covering */
 .rescell.lv.w { background: transparent; border-color: var(--win); color: var(--win); }
 .rescell.lv.l { background: transparent; border-color: var(--loss); color: var(--loss); }

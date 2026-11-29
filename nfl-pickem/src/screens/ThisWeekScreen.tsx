@@ -3,6 +3,7 @@ import { Game, Pick, User, WeatherData } from '../types';
 import { useLiveScores, atsState, LiveGame } from '../espnLive';
 import { gradeOf, playerColorById, playerInkById, playerInitials } from '../leagueMath';
 import { getTeamLogo, getMascotName } from '../teamAssets';
+import { calcRecord } from '../seasonConfig';
 
 interface ThisWeekScreenProps {
   games: Game[];
@@ -391,7 +392,6 @@ export default function ThisWeekScreen({
         </>
       )}
 
-      <h2 className="sl-sec">The league this week</h2>
       {(() => {
         // Per-player week state: official grades, provisional results from
         // finished-but-ungraded games, live scores, locked-pick privacy
@@ -470,10 +470,45 @@ export default function ThisWeekScreen({
             liveWins + liveLosses + livePushes > 0
               ? `${wins + liveWins}–${losses + liveLosses}${livePushTotal ? `–${livePushTotal}` : ''}`
               : null;
-          return { user, count: userPicks.length, chips, wins, losses, pushes, graded, pendingCount, provisional, recordLabel, liveLabel };
+          return { user, count: userPicks.length, chips, wins, losses, pushes, graded, pendingCount, provisional, recordLabel, liveLabel, liveWins, liveLosses, livePushes };
         });
 
         const rowsMode = anyStarted && live.length > 0;
+
+        // Everyone's picks this week combined, as they stand: finished games
+        // plus in-progress picks counted live. calcRecord keeps pushes in
+        // the denominator.
+        const sum = (pick: (row: (typeof rows)[number]) => number) =>
+          rows.reduce((total, row) => total + pick(row), 0);
+        const league = calcRecord([
+          ...Array(sum((row) => row.wins + row.liveWins)).fill({ result: 'W' }),
+          ...Array(sum((row) => row.losses + row.liveLosses)).fill({ result: 'L' }),
+          ...Array(sum((row) => row.pushes + row.livePushes)).fill({ result: 'P' }),
+        ]);
+        const leagueIsLive = sum((row) => row.liveWins + row.liveLosses + row.livePushes) > 0;
+        const heading = (
+          <h2 className="sl-sec" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            The league this week
+            {league.graded > 0 && (
+              <span
+                className="tnum"
+                title="All players' picks this week combined"
+                style={{
+                  paddingLeft: 10,
+                  borderLeft: '1px solid var(--line)',
+                  font: '600 0.8rem/1.3 system-ui, -apple-system, sans-serif',
+                  letterSpacing: 0,
+                  textTransform: 'none',
+                  color: 'var(--ink-soft)',
+                }}
+              >
+                {leagueIsLive ? 'live ' : ''}
+                {league.wins}–{league.losses}
+                {league.pushes ? `–${league.pushes}` : ''} · {league.pct.toFixed(1)}%
+              </span>
+            )}
+          </h2>
+        );
         const anyProvisional = rows.some((row) => row.provisional);
 
         const avatar = (member: User) => (
@@ -500,10 +535,12 @@ export default function ThisWeekScreen({
         if (rowsMode) {
           return (
             <>
+              {heading}
               <div className="sl-card" style={{ padding: '4px 14px' }}>
                 {rows.map(({ user, chips, graded, recordLabel, liveLabel, wins, losses }) => (
                   <div
                     key={user.id}
+                    className="lw-row"
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -515,7 +552,7 @@ export default function ThisWeekScreen({
                   >
                     {avatar(user)}
                     <span style={{ fontWeight: 650, width: 58, flexShrink: 0 }}>{user.name}</span>
-                    <span style={{ display: 'flex', gap: 5, flexWrap: 'wrap', flex: 1 }}>
+                    <span className="lw-chips" style={{ display: 'flex', gap: 5, flexWrap: 'wrap', flex: 1 }}>
                       {chips.length ? (
                         chips.map((chip, index) => (
                           <span key={index} className={`rescell ${chip.cls}`} style={{ padding: '0 6px' }}>
@@ -567,6 +604,7 @@ export default function ThisWeekScreen({
 
         return (
           <>
+            {heading}
             <div
               className="sl-card"
               style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '12px 14px' }}

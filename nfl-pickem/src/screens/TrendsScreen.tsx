@@ -258,6 +258,30 @@ export default function TrendsScreen({ picks, users, currentWeek }: TrendsScreen
         <Tile label="Consensus (3+ agree)" stat={stats.consensus} note="once per game" />
       </div>
 
+      <div className="sl-card trend-card" style={{ marginTop: 12 }}>
+        <h3 className="trend-h3">League cover rate by week</h3>
+        <p className="trend-note">All players' picks combined. Bars at or above the line were winning weeks.</p>
+        <CfChart
+          create={(el, config) => ChartFactory.Bar.createVertical(el, config)}
+          config={{
+            data: weeklyRows,
+            aspectRatio: 2.6,
+            yMax: 100,
+            yFormat: (value: number) => `${value}%`,
+            valueFormat: (_value: number, row: any) => row.stat.record,
+            color: (value: number) => (value >= 50 ? 'var(--win)' : 'var(--chart-neutral)'),
+            annotations: [{ type: 'yLine', value: 50 }],
+            tooltipContent: (row: any) =>
+              tip.rows([
+                { title: `Week ${row.x.replace('Wk ', '')}` },
+                { label: 'Record', value: row.stat.record },
+                { label: 'Cover rate', value: pctLabel(row.stat.pct) },
+                { label: 'Cover margin', value: signed(row.stat.margin) },
+              ]),
+          }}
+        />
+      </div>
+
       <h2 className="sl-sec">Favorites vs. underdogs</h2>
       <div className="sl-card trend-card">
         <h3 className="trend-h3">How our picks covered, by size of the spread</h3>
@@ -350,30 +374,6 @@ export default function TrendsScreen({ picks, users, currentWeek }: TrendsScreen
                 { title: row.name },
                 { label: 'Final', value: row.final },
                 { label: 'Margin', value: signed(row.value) },
-              ]),
-          }}
-        />
-      </div>
-
-      <div className="sl-card trend-card">
-        <h3 className="trend-h3">League cover rate by week</h3>
-        <p className="trend-note">All players' picks combined. Bars at or above the line were winning weeks.</p>
-        <CfChart
-          create={(el, config) => ChartFactory.Bar.createVertical(el, config)}
-          config={{
-            data: weeklyRows,
-            aspectRatio: 2.6,
-            yMax: 100,
-            yFormat: (value: number) => `${value}%`,
-            valueFormat: (_value: number, row: any) => row.stat.record,
-            color: (value: number) => (value >= 50 ? 'var(--win)' : 'var(--chart-neutral)'),
-            annotations: [{ type: 'yLine', value: 50 }],
-            tooltipContent: (row: any) =>
-              tip.rows([
-                { title: `Week ${row.x.replace('Wk ', '')}` },
-                { label: 'Record', value: row.stat.record },
-                { label: 'Cover rate', value: pctLabel(row.stat.pct) },
-                { label: 'Cover margin', value: signed(row.stat.margin) },
               ]),
           }}
         />
