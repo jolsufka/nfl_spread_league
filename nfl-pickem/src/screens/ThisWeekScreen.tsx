@@ -413,6 +413,10 @@ export default function ThisWeekScreen({
           let pushes = 0;
           let pendingCount = 0;
           let provisional = false;
+          // In-progress picks counted as they stand right now
+          let liveWins = 0;
+          let liveLosses = 0;
+          let livePushes = 0;
 
           const chips = userPicks.map((pick) => {
             const label = `${abbrOf(pick.team)} ${pick.spread > 0 ? `+${pick.spread}` : pick.spread}`;
@@ -448,6 +452,9 @@ export default function ThisWeekScreen({
               // Dotted outline, colored by whether the pick is covering right now
               const cover = pickedScore - otherScore + pick.spread;
               const cls = cover > 0 ? 'lv w' : cover < 0 ? 'lv l' : 'lv';
+              if (cover > 0) liveWins++;
+              else if (cover < 0) liveLosses++;
+              else livePushes++;
               return { label: `${label} · ${pickedScore}–${otherScore}`, cls };
             }
             pendingCount++;
@@ -457,7 +464,13 @@ export default function ThisWeekScreen({
           const graded = wins + losses + pushes;
           const recordLabel =
             `${wins}–${losses}${pushes ? `–${pushes}` : ''}` + (provisional ? '*' : '');
-          return { user, count: userPicks.length, chips, wins, losses, pushes, graded, pendingCount, provisional, recordLabel };
+          // "If the live games ended now" record; null when nothing is in progress
+          const livePushTotal = pushes + livePushes;
+          const liveLabel =
+            liveWins + liveLosses + livePushes > 0
+              ? `${wins + liveWins}–${losses + liveLosses}${livePushTotal ? `–${livePushTotal}` : ''}`
+              : null;
+          return { user, count: userPicks.length, chips, wins, losses, pushes, graded, pendingCount, provisional, recordLabel, liveLabel };
         });
 
         const rowsMode = anyStarted && live.length > 0;
@@ -488,7 +501,7 @@ export default function ThisWeekScreen({
           return (
             <>
               <div className="sl-card" style={{ padding: '4px 14px' }}>
-                {rows.map(({ user, chips, graded, recordLabel, wins, losses }) => (
+                {rows.map(({ user, chips, graded, recordLabel, liveLabel, wins, losses }) => (
                   <div
                     key={user.id}
                     style={{
@@ -513,17 +526,32 @@ export default function ThisWeekScreen({
                         <span style={{ color: 'var(--ink-soft)', fontSize: '0.78rem' }}>no picks</span>
                       )}
                     </span>
-                    {graded > 0 && (
+                    {(graded > 0 || liveLabel) && (
                       <span
                         className="tnum"
                         style={{
                           fontWeight: 700,
                           marginLeft: 'auto',
                           flexShrink: 0,
+                          textAlign: 'right',
+                          lineHeight: 1.25,
                           color: wins > losses ? 'var(--win)' : losses > wins ? 'var(--loss)' : 'var(--ink-soft)',
                         }}
                       >
-                        {recordLabel}
+                        {graded > 0 && recordLabel}
+                        {liveLabel && (
+                          <span
+                            style={{
+                              display: 'block',
+                              fontSize: '0.68rem',
+                              fontWeight: 500,
+                              color: 'var(--ink-soft)',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            live {liveLabel}
+                          </span>
+                        )}
                       </span>
                     )}
                   </div>
