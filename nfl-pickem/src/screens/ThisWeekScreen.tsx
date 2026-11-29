@@ -102,8 +102,13 @@ export default function ThisWeekScreen({
     tone: 'win' | 'loss' | 'push' | 'none',
     verdict: string,
     by?: string,
-    detail?: string
+    detail?: string,
+    // Corner radii for the outline, so it follows the card's shape. Decided
+    // picks get a solid outline + fill; live ones a dotted outline, no fill.
+    radius?: string,
+    live = false
   ) => {
+    const outlined = tone !== 'none';
     const color =
       tone === 'win'
         ? 'var(--win)'
@@ -112,21 +117,29 @@ export default function ThisWeekScreen({
           : tone === 'push'
             ? 'var(--push)'
             : 'var(--ink-soft)';
+    const edge = outlined ? `1.5px ${live ? 'dotted' : 'solid'} ${color}` : 'none';
     return (
       <div
         style={{
           width: 118,
+          // Per-side longhands only: mixing the `border` shorthand with
+          // `borderLeft` lets React blank an edge when a cell changes state
+          borderTop: edge,
+          borderRight: edge,
+          borderBottom: edge,
+          borderLeft: outlined ? edge : '1px solid var(--line)',
+          borderRadius: outlined ? radius : undefined,
+          padding: outlined ? '6.5px 4.5px' : '8px 6px',
           flexShrink: 0,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           gap: 1,
-          padding: '8px 6px',
-          borderLeft: '1px solid var(--line)',
           textAlign: 'center',
-          background:
-            tone === 'win'
+          background: live
+            ? 'none'
+            : tone === 'win'
               ? 'var(--win-bg)'
               : tone === 'loss'
                 ? 'var(--loss-bg)'
@@ -177,6 +190,10 @@ export default function ThisWeekScreen({
       padding: '11px 14px',
     };
 
+    // Inner corner radius of .sl-card (10px radius - 1px border) on the
+    // card's own corners, square everywhere else
+    const cornerRadius = `0 ${index === 0 ? 9 : 0}px ${index === myPicks.length - 1 ? 9 : 0}px 0`;
+
     const game = games.find((candidate) => candidate.id === pick.gameId);
     if (!game) {
       // No line row for this pick (the game kicked off and a lines refresh
@@ -184,11 +201,11 @@ export default function ThisWeekScreen({
       const orphanGrade = gradeOf(pick);
       const orphanCell =
         orphanGrade === 'W'
-          ? verdictCell('win', 'Hit')
+          ? verdictCell('win', 'Hit', undefined, undefined, cornerRadius)
           : orphanGrade === 'L'
-            ? verdictCell('loss', 'Miss')
+            ? verdictCell('loss', 'Miss', undefined, undefined, cornerRadius)
             : orphanGrade === 'P'
-              ? verdictCell('push', 'Push', 'on the number')
+              ? verdictCell('push', 'Push', 'on the number', undefined, cornerRadius)
               : verdictCell('none', 'Locked');
       return (
         <div key={index} style={rowStyle}>
@@ -228,17 +245,17 @@ export default function ThisWeekScreen({
         const star = grade ? '' : '*';
         cell =
           outcome === 'W'
-            ? verdictCell('win', `Hit${star}`, `by ${fmtMargin(cover)}`, scoreText)
+            ? verdictCell('win', `Hit${star}`, `by ${fmtMargin(cover)}`, scoreText, cornerRadius)
             : outcome === 'L'
-              ? verdictCell('loss', `Miss${star}`, `by ${fmtMargin(cover)}`, scoreText)
-              : verdictCell('push', `Push${star}`, 'on the number', scoreText);
+              ? verdictCell('loss', `Miss${star}`, `by ${fmtMargin(cover)}`, scoreText, cornerRadius)
+              : verdictCell('push', `Push${star}`, 'on the number', scoreText, cornerRadius);
       } else {
         cell =
           state === 'covering'
-            ? verdictCell('win', 'Covering', `by ${fmtMargin(cover)}`, scoreText)
+            ? verdictCell('win', 'Covering', `by ${fmtMargin(cover)}`, scoreText, cornerRadius, true)
             : state === 'not-covering'
-              ? verdictCell('loss', 'Not covering', `by ${fmtMargin(cover)}`, scoreText)
-              : verdictCell('push', 'On the number', undefined, scoreText);
+              ? verdictCell('loss', 'Not covering', `by ${fmtMargin(cover)}`, scoreText, cornerRadius, true)
+              : verdictCell('push', 'On the number', undefined, scoreText, cornerRadius, true);
       }
     } else if (started) {
       cell = verdictCell('none', 'Live', undefined, 'waiting on score…');
