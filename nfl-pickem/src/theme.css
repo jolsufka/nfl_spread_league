@@ -366,3 +366,16 @@ body {
 }
 
 @media (max-width: 400px) { .sb-lb-lastwk { display: none; } }
+/* "last 5" column: small, to the right of the season pct, behind a divider */
+.sb-lb-row.has-l5 { grid-template-columns: 2.4rem auto minmax(0, 1fr) auto 5.2rem auto; }
+.sb-lb-l5 { display: grid; justify-items: end; gap: 1px; min-width: 3.1rem; padding-left: 12px; border-left: 1px solid var(--line); font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); line-height: 1.2; }
+.sb-lb-l5-label { font-size: 0.66rem; font-weight: 500; color: var(--ink-soft); }
+.sb-lb-l5 .up { color: var(--win); }
+.sb-lb-l5 .down { color: var(--loss); }
+@media (max-width: 480px) {
+  /* tighter than the no-l5 phone row so names and badges still fit */
+  .sb-lb-row.has-l5 { grid-template-columns: 1.3rem auto minmax(0, 1fr) auto auto auto; gap: 7px; padding: 11px 10px; }
+  .sb-lb-row.has-l5 .sb-avatar { width: 28px !important; height: 28px !important; font-size: 10px !important; }
+  .sb-lb-row.has-l5 .sb-move { min-width: 1.6em; }
+  .sb-lb-l5 { min-width: 0; padding-left: 7px; font-size: 0.78rem; }
+}

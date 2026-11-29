@@ -69,11 +69,28 @@ export default function StandingsScreen({
       userWeek.picks.some((pick) => gradeOf(pick) !== null)
     );
     const latest = graded.reduce((max, userWeek) => Math.max(max, userWeek.week), 0);
+    // Last 5 COMPLETED weeks: graded weeks before the one in progress (the
+    // current week is graded game by game, so it isn't complete yet)
+    const last5Weeks = archive
+      ? []
+      : Array.from(new Set(graded.map((userWeek) => userWeek.week)))
+          .filter((week) => currentWeek === undefined || week < currentWeek)
+          .sort((a, b) => b - a)
+          .slice(0, 5);
     return standings.map((row) => {
       const week = graded.find((userWeek) => userWeek.userId === row.userId && userWeek.week === latest);
-      return { ...row, lastWeek: week ? recordString(calcRecord(week.picks)) : null };
+      const recent = calcRecord(
+        graded
+          .filter((userWeek) => userWeek.userId === row.userId && last5Weeks.includes(userWeek.week))
+          .flatMap((userWeek) => userWeek.picks)
+      );
+      return {
+        ...row,
+        lastWeek: week ? recordString(calcRecord(week.picks)) : null,
+        last5: recent.graded > 0 ? { pct: recent.pct, record: recordString(recent) } : null,
+      };
     });
-  }, [standings, picks]);
+  }, [standings, picks, archive, currentWeek]);
 
   const abbr = (team: string) =>
     teamAbbreviations[team] || getMascotName(team).substring(0, 3).toUpperCase();
@@ -253,6 +270,7 @@ export default function StandingsScreen({
           create={(el, config) => ChartFactory.Line.createMulti(el, config)}
           config={{
             series: trendSeries,
+            curve: 'monotone', // smooth, but still passes through every week's value
             maxHeight: 520,
             seriesLabels: true,
             endDots: true,

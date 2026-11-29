@@ -3,6 +3,8 @@ import { StandingRow, playerColorById, playerInkById, playerInitials } from '../
 
 export interface BoardRow extends StandingRow {
   lastWeek: string | null; // e.g. "2–1" for the latest graded week
+  // Win % over the last 5 completed weeks (pushes count in the denominator)
+  last5: { pct: number; record: string } | null;
 }
 
 interface StandingsBoardProps {
@@ -66,7 +68,7 @@ export default function StandingsBoard({ rows, selectedUser, archive }: Standing
       {rows.map((row, index) => (
         <li
           key={row.userId}
-          className={`sb-lb-row${row.isLeader ? ' lead' : ''}${row.userId === selectedUser ? ' me' : ''}`}
+          className={`sb-lb-row${row.isLeader ? ' lead' : ''}${row.userId === selectedUser ? ' me' : ''}${archive ? '' : ' has-l5'}`}
         >
           <span className="sb-lb-rank disp tnum">{ranks[index]}</span>
           <Avatar row={row} />
@@ -82,6 +84,18 @@ export default function StandingsBoard({ rows, selectedUser, archive }: Standing
           </span>
           <Movement movement={row.movement} archive={archive} />
           <span className="sb-lb-pct disp tnum">{pct(row)}</span>
+          {!archive && (
+            <span className="sb-lb-l5 tnum" title={row.last5 ? `Last 5 weeks: ${row.last5.record}` : undefined}>
+              <span className="sb-lb-l5-label">last 5</span>
+              {row.last5 ? (
+                <span className={row.last5.pct > 50 ? 'up' : row.last5.pct < 50 ? 'down' : undefined}>
+                  {row.last5.pct.toFixed(1)}%
+                </span>
+              ) : (
+                <span>–</span>
+              )}
+            </span>
+          )}
         </li>
       ))}
     </ol>
