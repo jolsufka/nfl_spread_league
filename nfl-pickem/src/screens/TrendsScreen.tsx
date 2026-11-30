@@ -168,12 +168,20 @@ export default function TrendsScreen({ picks, users, currentWeek }: TrendsScreen
       .map((team) => {
         const mine = rows.filter((row) => row.team === team);
         const stat = splitStat(mine);
+        // Who backs this team most: everyone tied for the highest pick count
+        const counts = new Map<string, number>();
+        for (const row of mine) counts.set(row.name, (counts.get(row.name) ?? 0) + 1);
+        const most = Math.max(...Array.from(counts.values()));
+        const backers = Array.from(counts.entries())
+          .filter(([, count]) => count === most)
+          .map(([name]) => name)
+          .sort();
         return {
           team,
           picks: mine.length,
           record: stat.record,
           margin: Math.round(stat.margin * 10) / 10,
-          who: Array.from(new Set(mine.map((row) => row.name))).sort().join(', '),
+          who: `${backers.join(', ')} ×${most}`,
         };
       })
       .sort((a, b) => b.picks - a.picks || b.margin - a.margin);
@@ -390,7 +398,7 @@ export default function TrendsScreen({ picks, users, currentWeek }: TrendsScreen
             { key: 'picks', header: 'Picks', align: 'right', sortable: true, sortType: 'numeric' },
             { key: 'record', header: 'Record', align: 'right', sortable: true, sortType: 'record' },
             marginColumn,
-            { key: 'who', header: 'Who', className: 'secondary-cell trend-who' },
+            { key: 'who', header: 'Most by', className: 'secondary-cell trend-who' },
           ]}
           rows={teamRows}
           options={{ stickyHeader: true, layout: 'fill', maxRows: 12 }}
