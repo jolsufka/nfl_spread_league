@@ -1,0 +1,17 @@
+game_id,kickoff_et,away,home,away_score,home_score,actual_margin,home_spread,away_spread,home_ats_margin,home_ats_result,away_ats_result,total,actual_total,over_under
+1,2026-11-25 20:15:28-05:00,Green Bay Packers,Los Angeles Rams,13,26,13,-2.5,2.5,10.5,W,L,43.5,39,UNDER
+2,2026-11-26 13:00:00-05:00,Chicago Bears,Detroit Lions,39,35,-4,1.5,-1.5,-2.5,L,W,56.5,74,OVER
+3,2026-11-26 16:46:34-05:00,Philadelphia Eagles,Dallas Cowboys,39,38,-1,-1.5,1.5,-2.5,L,W,74.5,77,OVER
+4,2026-11-26 20:20:00-05:00,Kansas City Chiefs,Buffalo Bills,10,13,3,-3.0,3.0,0.0,P,P,46.5,23,UNDER
+5,2026-11-27 15:00:00-05:00,Denver Broncos,Pittsburgh Steelers,5,27,22,4.5,-4.5,26.5,W,L,37.5,32,UNDER
+6,2026-11-29 13:00:00-05:00,Atlanta Falcons,Minnesota Vikings,14,28,14,-6.5,6.5,7.5,W,L,41.5,42,OVER
+7,2026-11-29 13:00:00-05:00,Baltimore Ravens,Houston Texans,23,26,3,-7.0,7.0,-4.0,L,W,47.5,49,OVER
+8,2026-11-29 13:00:00-05:00,New Orleans Saints,Cincinnati Bengals,9,19,10,-9.5,9.5,0.5,W,L,48.5,28,UNDER
+9,2026-11-29 13:00:00-05:00,New York Giants,Indianapolis Colts,34,30,-4,5.5,-5.5,1.5,W,L,41.5,64,OVER
+10,2026-11-29 13:00:00-05:00,Tennessee Titans,Jacksonville Jaguars,20,37,17,-14.0,14.0,3.0,W,L,48.5,57,OVER
+11,2026-11-29 13:00:00-05:00,New York Jets,Miami Dolphins,23,12,-11,5.5,-5.5,-5.5,L,W,39.5,35,UNDER
+12,2026-11-29 16:05:00-05:00,New England Patriots,Los Angeles Chargers,35,10,-25,3.0,-3.0,-22.0,L,W,35.5,45,OVER
+13,2026-11-29 16:25:00-05:00,Washington Commanders,Arizona Cardinals,27,17,-10,6.5,-6.5,-3.5,L,W,41.5,44,OVER
+14,2026-11-29 16:25:00-05:00,Seattle Seahawks,San Francisco 49ers,17,20,3,1.5,-1.5,4.5,W,L,41.5,37,UNDER
+15,2026-11-29 20:20:00-05:00,Las Vegas Raiders,Cleveland Browns,16,13,-3,-6.0,6.0,-9.0,L,W,38.5,29,UNDER
+16,2026-11-30 20:15:00-05:00,Carolina Panthers,Tampa Bay Buccaneers,38,20,-18,-3.0,3.0,-21.0,L,W,43.5,58,OVER

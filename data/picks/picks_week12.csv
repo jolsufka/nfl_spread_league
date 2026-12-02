@@ -1,0 +1,22 @@
+user_id,season,week,game_id,team,spread,correct,result
+jacob,2026,12,14,Seattle Seahawks,-1.5,False,L
+jacob,2026,12,15,Cleveland Browns,-6.0,False,L
+jacob,2026,12,10,Jacksonville Jaguars,-14.0,True,W
+shane,2026,12,14,Seattle Seahawks,-1.5,False,L
+cam,2026,12,6,Minnesota Vikings,-6.5,True,W
+cam,2026,12,14,Seattle Seahawks,-1.5,False,L
+cam,2026,12,15,Las Vegas Raiders,6.0,True,W
+max,2026,12,14,Seattle Seahawks,-1.5,False,L
+max,2026,12,16,Carolina Panthers,3.0,True,W
+nathan,2026,12,1,Los Angeles Rams,-2.5,True,W
+nathan,2026,12,8,Cincinnati Bengals,-10.0,,P
+nathan,2026,12,4,Kansas City Chiefs,3.0,,P
+john,2026,12,5,Denver Broncos,-3.5,False,L
+john,2026,12,11,New York Jets,-3.5,True,W
+max,2026,12,7,Houston Texans,-6.5,False,L
+shane,2026,12,4,Buffalo Bills,-3.0,,P
+shane,2026,12,5,Denver Broncos,-4.5,False,L
+connor,2026,12,7,Houston Texans,-6.5,False,L
+connor,2026,12,11,Miami Dolphins,5.5,False,L
+connor,2026,12,13,Arizona Cardinals,6.5,False,L
+john,2026,12,9,New York Giants,-5.5,False,L
