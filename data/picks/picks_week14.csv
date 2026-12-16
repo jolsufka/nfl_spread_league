@@ -1,0 +1,22 @@
+user_id,season,week,game_id,team,spread,correct,result
+shane,2026,14,14,Buffalo Bills,-2.5,True,W
+max,2026,14,7,Denver Broncos,-3.0,False,L
+shane,2026,14,6,Cincinnati Bengals,2.5,True,W
+nathan,2026,14,5,Chicago Bears,-16.5,False,L
+nathan,2026,14,6,Kansas City Chiefs,-2.5,False,L
+nathan,2026,14,12,Los Angeles Rams,5.5,False,L
+jacob,2026,14,12,San Francisco 49ers,-5.5,True,W
+jacob,2026,14,14,Buffalo Bills,-2.5,True,W
+jacob,2026,14,4,Carolina Panthers,-5.5,True,W
+shane,2026,14,2,Cleveland Browns,-3.0,True,W
+cam,2026,14,14,Buffalo Bills,-2.5,True,W
+cam,2026,14,12,Los Angeles Rams,5.5,False,L
+cam,2026,14,11,Las Vegas Raiders,-3.0,False,L
+max,2026,14,12,San Francisco 49ers,-5.5,True,W
+max,2026,14,8,Detroit Lions,-7.5,False,L
+john,2026,14,3,Tampa Bay Buccaneers,2.5,True,W
+john,2026,14,4,Carolina Panthers,-5.5,True,W
+connor,2026,14,2,Cleveland Browns,-3.0,True,W
+connor,2026,14,8,Detroit Lions,-9.5,False,L
+connor,2026,14,12,Los Angeles Rams,5.5,False,L
+john,2026,14,13,New York Giants,9.5,False,L
