@@ -1,22 +1,22 @@
 team,stadium,city,state,weather_summary,forecast_time,game_time
-Baltimore Ravens,M&T Bank Stadium,Baltimore,MD,Forecast not yet available for game time,2026-12-14T04:43:58.216806,2026-12-13T13:00:00-05:00
-Buffalo Bills,Highmark Stadium,Orchard Park,NY,45°F,2026-12-14T04:43:58.300640,2026-12-13T20:20:00-05:00
-Carolina Panthers,Bank of America Stadium,Charlotte,NC,Forecast not yet available for game time,2026-12-14T04:43:58.357081,2026-12-13T13:00:00-05:00
-Chicago Bears,Soldier Field,Chicago,IL,Forecast not yet available for game time,2026-12-14T04:43:58.415379,2026-12-13T13:00:00-05:00
-Cincinnati Bengals,Paycor Stadium,Cincinnati,OH,Forecast not yet available for game time,2026-12-14T04:43:58.471177,2026-12-13T13:00:00-05:00
-Cleveland Browns,Cleveland Browns Stadium,Cleveland,OH,Forecast not yet available for game time,2026-12-14T04:43:58.532712,2026-12-13T13:00:00-05:00
-Denver Broncos,Empower Field at Mile High,Denver,CO,Forecast not yet available for game time,2026-12-14T04:43:58.608327,2026-12-13T13:00:00-05:00
-Green Bay Packers,Lambeau Field,Green Bay,WI,"31°F (feels 22°F) | Windy (9mph, gusts 17mph)",2026-12-14T04:43:58.690798,2026-12-13T20:20:00-05:00
-Jacksonville Jaguars,TIAA Bank Field,Jacksonville,FL,"70°F | 100% chance rain (6.69"") | Windy (13mph, gusts 25mph)",2026-12-14T04:43:58.752067,2026-12-14T20:15:00-05:00
-Kansas City Chiefs,Arrowhead Stadium,Kansas City,MO,Forecast not yet available for game time,2026-12-14T04:43:58.827007,2026-12-13T13:00:00-05:00
-Miami Dolphins,Hard Rock Stadium,Miami Gardens,FL,Forecast not yet available for game time,2026-12-14T04:43:58.920554,2026-12-13T13:00:00-05:00
-New England Patriots,Gillette Stadium,Foxborough,MA,Forecast not yet available for game time,2026-12-14T04:43:58.991834,2026-12-10T20:15:00-05:00
-New York Giants,MetLife Stadium,East Rutherford,NJ,Forecast not yet available for game time,2026-12-14T04:43:59.066990,2026-12-13T16:25:00-05:00
-New York Jets,MetLife Stadium,East Rutherford,NJ,Forecast not yet available for game time,2026-12-14T04:43:59.127069,2026-12-13T13:00:00-05:00
-Philadelphia Eagles,Lincoln Financial Field,Philadelphia,PA,Forecast not yet available for game time,2026-12-14T04:43:59.187659,2026-12-13T13:00:00-05:00
-Pittsburgh Steelers,Acrisure Stadium,Pittsburgh,PA,"61°F | Windy (10mph, gusts 20mph)",2026-12-14T04:43:59.269876,2026-12-14T20:15:00-05:00
-San Francisco 49ers,Levi's Stadium,Santa Clara,CA,Forecast not yet available for game time,2026-12-14T04:43:59.356027,2026-12-13T16:25:00-05:00
-Seattle Seahawks,Lumen Field,Seattle,WA,Forecast not yet available for game time,2026-12-14T04:43:59.423340,2026-12-13T16:25:00-05:00
-Tampa Bay Buccaneers,Raymond James Stadium,Tampa,FL,Forecast not yet available for game time,2026-12-14T04:43:59.508658,2026-12-13T13:00:00-05:00
-Tennessee Titans,Nissan Stadium,Nashville,TN,Forecast not yet available for game time,2026-12-14T04:43:59.573930,2026-12-13T13:00:00-05:00
-Washington Commanders,Northwest Stadium,Landover,MD,Forecast not yet available for game time,2026-12-14T04:43:59.641743,2026-12-13T13:00:00-05:00
+Baltimore Ravens,M&T Bank Stadium,Baltimore,MD,"42°F | Windy (7mph, gusts 17mph)",2026-12-17T18:45:38.711758,2026-12-20T13:00:00-05:00
+Buffalo Bills,Highmark Stadium,Orchard Park,NY,"33°F (feels 25°F) | 74% chance rain | Snow expected (0.28"") | Windy (10mph, gusts 20mph) | Light Snow",2026-12-17T18:45:38.771787,2026-12-19T20:20:00-05:00
+Carolina Panthers,Bank of America Stadium,Charlotte,NC,"50°F | Windy (7mph, gusts 17mph)",2026-12-17T18:45:38.821261,2026-12-20T13:00:00-05:00
+Chicago Bears,Soldier Field,Chicago,IL,"35°F (feels 28°F) | Windy (11mph, gusts 22mph)",2026-12-17T18:45:38.860352,2026-12-19T20:20:00-05:00
+Cincinnati Bengals,Paycor Stadium,Cincinnati,OH,"46°F | Windy (9mph, gusts 21mph)",2026-12-17T18:45:38.914750,2026-12-20T13:00:00-05:00
+Cleveland Browns,Cleveland Browns Stadium,Cleveland,OH,"42°F (feels 34°F) | Windy (18mph, gusts 24mph)",2026-12-17T18:45:38.960895,2026-12-20T13:00:00-05:00
+Denver Broncos,Empower Field at Mile High,Denver,CO,"59°F | Windy (8mph, gusts 18mph)",2026-12-17T18:45:39.017585,2026-12-20T16:25:00-05:00
+Green Bay Packers,Lambeau Field,Green Bay,WI,"38°F (feels 30°F) | Windy (11mph, gusts 21mph)",2026-12-17T18:45:39.062857,2026-12-20T13:00:00-05:00
+Jacksonville Jaguars,TIAA Bank Field,Jacksonville,FL,57°F,2026-12-17T18:45:39.220359,2026-12-20T13:00:00-05:00
+Kansas City Chiefs,Arrowhead Stadium,Kansas City,MO,"52°F | Windy (14mph, gusts 29mph)",2026-12-17T18:45:39.270247,2026-12-21T20:15:00-05:00
+Miami Dolphins,Hard Rock Stadium,Miami Gardens,FL,70°F,2026-12-17T18:45:39.331699,2026-12-20T13:00:00-05:00
+New England Patriots,Gillette Stadium,Foxborough,MA,32°F (feels 26°F),2026-12-17T18:45:39.381570,2026-12-21T20:15:00-05:00
+New York Giants,MetLife Stadium,East Rutherford,NJ,"38°F | Windy (8mph, gusts 19mph)",2026-12-17T18:45:39.434874,2026-12-20T13:00:00-05:00
+New York Jets,MetLife Stadium,East Rutherford,NJ,"38°F (feels 32°F) | Windy (8mph, gusts 17mph)",2026-12-17T18:45:39.473940,2026-12-20T16:05:00-05:00
+Philadelphia Eagles,Lincoln Financial Field,Philadelphia,PA,37°F,2026-12-17T18:45:39.518457,2026-12-19T17:00:00-05:00
+Pittsburgh Steelers,Acrisure Stadium,Pittsburgh,PA,"42°F (feels 36°F) | Windy (12mph, gusts 26mph)",2026-12-17T18:45:39.582040,2026-12-20T13:00:00-05:00
+San Francisco 49ers,Levi's Stadium,Santa Clara,CA,57°F,2026-12-17T18:45:39.638181,2026-12-17T20:15:00-05:00
+Seattle Seahawks,Lumen Field,Seattle,WA,"43°F | 88% chance rain (1.05"")",2026-12-17T18:45:39.680832,2026-12-19T17:00:00-05:00
+Tampa Bay Buccaneers,Raymond James Stadium,Tampa,FL,64°F,2026-12-17T18:45:39.728985,2026-12-20T13:00:00-05:00
+Tennessee Titans,Nissan Stadium,Nashville,TN,"53°F | Windy (9mph, gusts 20mph)",2026-12-17T18:45:39.775521,2026-12-20T13:00:00-05:00
+Washington Commanders,Northwest Stadium,Landover,MD,"43°F | Windy (7mph, gusts 17mph)",2026-12-17T18:45:39.836798,2026-12-20T13:00:00-05:00
