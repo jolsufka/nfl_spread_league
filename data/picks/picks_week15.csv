@@ -1,0 +1,22 @@
+user_id,season,week,game_id,team,spread,correct,result
+shane,2026,15,13,Dallas Cowboys,3.5,False,L
+shane,2026,15,3,Buffalo Bills,-3.0,True,W
+john,2026,15,7,New York Giants,-3.0,True,W
+max,2026,15,12,New York Jets,-4.5,True,W
+connor,2026,15,5,Pittsburgh Steelers,-2.5,False,L
+connor,2026,15,7,Cleveland Browns,3.0,False,L
+connor,2026,15,14,Las Vegas Raiders,7.0,True,W
+cam,2026,15,13,Los Angeles Rams,-3.5,True,W
+cam,2026,15,14,Las Vegas Raiders,7.0,True,W
+cam,2026,15,12,Arizona Cardinals,4.5,False,L
+shane,2026,15,6,Cincinnati Bengals,-3.5,False,L
+john,2026,15,10,Tennessee Titans,1.5,True,W
+john,2026,15,14,Denver Broncos,-6.5,False,L
+jacob,2026,15,4,Washington Commanders,-5.5,False,L
+jacob,2026,15,15,Detroit Lions,4.5,True,W
+jacob,2026,15,2,Seattle Seahawks,-11.5,False,L
+nathan,2026,15,2,Philadelphia Eagles,11.5,True,W
+nathan,2026,15,9,Houston Texans,-3.0,False,L
+nathan,2026,15,7,New York Giants,-3.0,True,W
+max,2026,15,9,Houston Texans,-3.0,False,L
+max,2026,15,10,Indianapolis Colts,-1.5,False,L
