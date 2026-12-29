@@ -1,0 +1,17 @@
+game_id,kickoff_et,away,home,away_score,home_score,actual_margin,home_spread,away_spread,home_ats_margin,home_ats_result,away_ats_result,total,actual_total,over_under
+1,2026-12-24 20:15:54-05:00,Houston Texans,Philadelphia Eagles,17,13,-4,1.5,-1.5,-2.5,L,W,23.5,30,OVER
+2,2026-12-25 13:00:00-05:00,Green Bay Packers,Chicago Bears,19,21,2,-3.5,3.5,-1.5,L,W,47.5,40,UNDER
+3,2026-12-25 16:40:27-05:00,Buffalo Bills,Denver Broncos,24,20,-4,3.5,-3.5,-0.5,L,W,47.5,44,UNDER
+4,2026-12-25 20:16:01-05:00,Los Angeles Rams,Seattle Seahawks,13,20,7,-7.5,7.5,-0.5,L,W,34.5,33,UNDER
+5,2026-12-26 16:30:00-05:00,Cincinnati Bengals,Indianapolis Colts,41,23,-18,9.5,-9.5,-8.5,L,W,53.5,64,OVER
+6,2026-12-26 20:00:00-05:00,Washington Commanders,Minnesota Vikings,17,10,-7,-7.0,7.0,-14.0,L,W,41.5,27,UNDER
+7,2026-12-27 13:00:00-05:00,Arizona Cardinals,New Orleans Saints,16,41,25,-6.5,6.5,18.5,W,L,45.5,57,OVER
+8,2026-12-27 13:00:00-05:00,Tampa Bay Buccaneers,Atlanta Falcons,26,9,-17,3.5,-3.5,-13.5,L,W,41.5,35,UNDER
+9,2026-12-27 13:00:00-05:00,Cleveland Browns,Baltimore Ravens,20,23,3,-3.0,3.0,0.0,P,P,41.5,43,OVER
+10,2026-12-27 13:00:00-05:00,Carolina Panthers,Pittsburgh Steelers,16,6,-10,3.0,-3.0,-7.0,L,W,42.5,22,UNDER
+11,2026-12-27 13:00:00-05:00,Los Angeles Chargers,Miami Dolphins,22,20,-2,4.5,-4.5,2.5,W,L,42.5,42,UNDER
+12,2026-12-27 13:00:00-05:00,New England Patriots,New York Jets,0,34,34,-2.5,2.5,31.5,W,L,40.5,34,UNDER
+13,2026-12-27 16:05:00-05:00,Tennessee Titans,Las Vegas Raiders,10,16,6,-3.0,3.0,3.0,W,L,51.5,26,UNDER
+14,2026-12-27 16:25:00-05:00,San Francisco 49ers,Kansas City Chiefs,9,20,11,2.5,-2.5,13.5,W,L,46.5,29,UNDER
+15,2026-12-27 20:20:00-05:00,Jacksonville Jaguars,Dallas Cowboys,30,24,-6,3.5,-3.5,-2.5,L,W,55.5,54,UNDER
+16,2026-12-28 20:15:00-05:00,New York Giants,Detroit Lions,10,17,7,-6.0,6.0,1.0,W,L,50.5,27,UNDER

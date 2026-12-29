@@ -1,0 +1,22 @@
+user_id,season,week,game_id,team,spread,correct,result
+john,2026,16,5,Cincinnati Bengals,-7.0,True,W
+john,2026,16,10,Carolina Panthers,-3.0,True,W
+nathan,2026,16,4,Los Angeles Rams,3.5,False,L
+nathan,2026,16,10,Pittsburgh Steelers,3.0,False,L
+nathan,2026,16,3,Denver Broncos,3.0,False,L
+shane,2026,16,4,Seattle Seahawks,-3.5,True,W
+shane,2026,16,2,Chicago Bears,-3.5,False,L
+shane,2026,16,3,Buffalo Bills,-3.0,True,W
+john,2026,16,4,Seattle Seahawks,-3.5,True,W
+jacob,2026,16,5,Cincinnati Bengals,-7.5,True,W
+jacob,2026,16,14,San Francisco 49ers,-3.0,False,L
+jacob,2026,16,15,Jacksonville Jaguars,-3.5,True,W
+max,2026,16,3,Buffalo Bills,-3.0,True,W
+max,2026,16,10,Carolina Panthers,-3.0,True,W
+max,2026,16,15,Dallas Cowboys,3.5,False,L
+connor,2026,16,8,Atlanta Falcons,3.5,False,L
+connor,2026,16,14,Kansas City Chiefs,2.5,True,W
+connor,2026,16,13,Las Vegas Raiders,-3.0,True,W
+cam,2026,16,10,Carolina Panthers,-3.0,True,W
+cam,2026,16,14,Kansas City Chiefs,2.5,True,W
+cam,2026,16,15,Jacksonville Jaguars,-3.5,True,W

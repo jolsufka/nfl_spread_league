@@ -1,0 +1,22 @@
+user,game_id,team,spread,result,game_date
+john,5,Cincinnati Bengals,-7.0,W,2026-12-26
+john,10,Carolina Panthers,-3.0,W,2026-12-27
+nathan,4,Los Angeles Rams,3.5,L,2026-12-25
+nathan,10,Pittsburgh Steelers,3.0,L,2026-12-27
+nathan,3,Denver Broncos,3.0,L,2026-12-25
+shane,4,Seattle Seahawks,-3.5,W,2026-12-25
+shane,2,Chicago Bears,-3.5,L,2026-12-25
+shane,3,Buffalo Bills,-3.0,W,2026-12-25
+john,4,Seattle Seahawks,-3.5,W,2026-12-25
+jacob,5,Cincinnati Bengals,-7.5,W,2026-12-26
+jacob,14,San Francisco 49ers,-3.0,L,2026-12-27
+jacob,15,Jacksonville Jaguars,-3.5,W,2026-12-27
+max,3,Buffalo Bills,-3.0,W,2026-12-25
+max,10,Carolina Panthers,-3.0,W,2026-12-27
+max,15,Dallas Cowboys,3.5,L,2026-12-27
+connor,8,Atlanta Falcons,3.5,L,2026-12-27
+connor,14,Kansas City Chiefs,2.5,W,2026-12-27
+connor,13,Las Vegas Raiders,-3.0,W,2026-12-27
+cam,10,Carolina Panthers,-3.0,W,2026-12-27
+cam,14,Kansas City Chiefs,2.5,W,2026-12-27
+cam,15,Jacksonville Jaguars,-3.5,W,2026-12-27
